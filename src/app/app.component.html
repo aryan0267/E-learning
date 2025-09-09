@@ -1,0 +1,31 @@
+<div *ngIf="showLogin; else registerForm">
+  <h2>Login</h2>
+  <form>
+    <label>Email:</label>
+    <input type="email" name="loginEmail" /><br />
+    <label>Password:</label>
+    <input type="password" name="loginPassword" /><br />
+    <button type="submit">Login</button>
+  </form>
+  <p>
+    Don't have an account?
+    <a href="#" (click)="showLogin = false">Register here</a>
+  </p>
+</div>
+
+<ng-template #registerForm>
+  <h2>Register</h2>
+  <form>
+    <label>Email:</label>
+    <input type="email" name="registerEmail" /><br />
+    <label>Password:</label>
+    <input type="password" name="registerPassword" /><br />
+    <label>Confirm Password:</label>
+    <input type="password" name="confirmPassword" /><br />
+    <button type="submit">Register</button>
+  </form>
+  <p>
+    Already have an account?
+    <a href="#" (click)="showLogin = true">Login here</a>
+  </p>
+</ng-template>
